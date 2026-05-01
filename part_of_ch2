@@ -1,0 +1,33 @@
+  "fourier-formula-neg"
+  (title := "Fourier formula for negative $x$")
+  (statement := /--
+Let $\nu > 0$, $x < 0$. Then
+$$
+\widehat{\varphi^{\pm}_{\nu}}(x) - I_{\nu}(x) = \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu + y) - B^{\pm}(\nu))\, e^{xy}\, dy.
+$$
+  -/)
+  (proof := /-- This follows from the previous lemma. -/)
+  (latexEnv := "lemma")
+  (discussion := 1089)]
+theorem fourier_formula_neg (ν ε : ℝ) (hlam : ν ≠ 0) (x : ℝ) (hx : x < 0) :
+    Filter.atTop.Tendsto (fun T:ℝ ↦ (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν + t) - B ε ν) * Real.exp (x * t))) (nhds (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x))) := by
+    sorry
+
+@[blueprint
+  "fourier-formula-pos"
+  (title := "Fourier formula for positive $x$")
+  (statement := /--
+Let $\nu > 0$, $x > 0$. Then
+$$
+\widehat{\varphi^{\pm}_{\nu}}(x) - e^{-\nu x} = - \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu) - B^{\pm}(\nu - y))\, e^{-xy}\, dy.
+$$
+  -/)
+  (proof := /-- This follows from the previous lemma. -/)
+  (latexEnv := "lemma")
+  (discussion := 1090)]
+theorem fourier_formula_pos (ν ε : ℝ) (hlam : ν ≠ 0) (x : ℝ) (hx : x > 0) :
+    Filter.atTop.Tendsto (fun T:ℝ ↦ - (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν - t) - B ε ν) * Real.exp (-x * t))) (nhds (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x))) := by
+    sorry
+
+@[blueprint
+  "fourier-real"
